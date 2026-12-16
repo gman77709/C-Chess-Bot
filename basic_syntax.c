@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include <stdbool.h> // needed to use booleans
 #include <string.h> // provides lots of helpful function for strings
+#include <windows.h>
+#include <stdlib.h>
+#include <time.h>
 // episode 1: basics
 
 /*int main() {
@@ -270,8 +273,295 @@ int main(){
 ! = not
 */
 
+/*
 int main() {
 
-    printf("hello world");
+    bool isSunny = true;
+    if(!isSunny){
+        printf("It is CLOUDY.");
+    }
+    else{
+        printf("It is SUNNY.");
+    }
+
+    return 0;
+}
+*/
+
+// episode 18: functions
+
+/*
+void happyBirthday(char name[], int age){ // these are parameters
+    printf("\nHappy birthday to you!");
+    printf("\nHappy birthday to you!");
+    printf("\nHappy birthday dear %s!", name);
+    printf("\nHappy birthday to you!");
+    printf("\nYou are %d years old!\n", age);    
+}
+
+
+int main(){
+
+    char name[50] = "";
+    int age = 0;
+
+    printf("Enter your name: ");
+    fgets(name, sizeof(name), stdin);
+    name[strlen(name) - 1] = '\0';
+
+    printf("Enter your age: ");
+    scanf("%d", &age);
+
+    happyBirthday(name, age); // these are arguments
+
+    return 0;
+}
+*/
+
+// episode 19: return statements
+/*
+double cube(double num){
+    return num * num * num;
+}
+
+double square(double num){
+    return num * num;
+}
+
+int main(){
+
+    double x = cube(2.1);
+    double y = cube(3.2);
+    double z = cube(4.3);
+
+    printf("%lf\n", x);
+    printf("%lf\n", y);
+    printf("%lf\n", z);
+
+    return 0;
+}
+*/
+
+/*
+bool ageCheck(int age){
+
+    if(age >= 18){
+        return true;
+    }
+    else{
+        return false;
+    }
+
+}
+
+int main(){
+
+    int age = 1;
+
+    if(ageCheck(age)){
+        printf("You may sign up.");
+    }
+    else{
+        printf("You are not old enough.");
+    }
+
+    return 0;
+}
+*/
+/*
+int getMax(int x, int y){
+    if(x >= y){
+        return x;
+    }
+    else{
+        return y;
+    }
+}
+
+int main(){
+
+    int max = getMax(4, 5);
+
+    printf("%d", max);
+    
+    return 0;
+}
+*/
+
+// episode 20: variable scope (this means where the variables are recognized and accessible, variable names can be shared if in different scopes {})
+
+// basically keep variable names separate in local scopes. global scopes cover everything so harder to debug.
+
+//episode 21: function prototypes
+
+/*
+void hello(char name[], int age); // function prototype
+bool ageCheck(int age); // function prototype
+
+int main(){
+
+    hello("Spongebob", 14);
+
+    if(ageCheck(14)){
+        printf("You can work at the Krusty Krab.\n");
+    }
+    else{
+        printf("You are too young to work at the Krusty Krab.\n");
+    }
+    return 0;
+}
+
+void hello(char name[], int age){ // can't be after main unless you have a function prototype
+    printf("Hello %s!\n", name);
+    printf("You are %d years old.\n", age);
+}
+
+bool ageCheck(int age){
+    return age >= 16;
+}
+*/
+
+// episode 22: while loops (careful of infinite loops)
+
+/*
+int main(){
+
+    char name[50] = "";
+
+    printf("Enter your name: ");
+    fgets(name, sizeof(name), stdin);
+    name[strlen(name) - 1] = '\0';
+
+    while(strlen(name) == 0){
+        printf("Name cannot be empty. Please enter your name: ");
+        fgets(name, sizeof(name), stdin);
+        name[strlen(name) - 1] = '\0';
+    }
+
+    printf("Hello %s!", name);
+
+    return 0;
+}
+*/
+
+/*
+int main(){
+
+    bool isRunning = true;
+    char response = '\0';
+
+    while(isRunning){
+        printf("You are playing a game!\n");
+        printf("Would you like to continue? (Y = yes, N = no): ");
+        scanf(" %c", &response); // remember to add space
+
+        if(response != 'Y' && response != 'y'){
+            isRunning = false;
+        }
+    }
+    printf("You exited the game.");
+
+    return 0;
+}
+*/
+
+// episode 23: for loops
+
+
+/*
+int main(){
+
+    for(int i = 10; i >= 0; i--){ // (initialization, condition, update) 
+        Sleep(1000); // this makes the for loop sleep for 1000 miliseconds between loops
+        printf("%d\n", i);
+    }
+    printf("Happy New Year!!");
+
+    return 0;
+}
+*/
+
+// episode 24: breaks and continues
+
+/*
+
+int main(){
+
+    // break = break out of loop
+    // continue = skip current cycle of loop
+
+    for(int i = 1; i <= 10; i++){
+
+        if(i == 4){
+            continue; // break or continue
+        }
+
+        printf("%d\n", i);
+    }
+
+    return 0;
+}
+*/
+
+// episode 25: nested loops
+
+/*
+int main(){
+
+    int rows = 0;
+    int columns = 0;
+    char symbol = '\0';
+
+    printf("Enter the # of rows: ");
+    scanf("%d", &rows);
+
+    printf("Enter the # of columns: ");
+    scanf("%d", &columns);
+
+    printf("Enter a symbol to use: ");
+    scanf(" %c", &symbol);
+
+
+
+    for(int i = 0; i < rows; i++){
+        for(int i = 0; i < columns; i++){
+            printf("%c", symbol);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+*/
+
+// episode 26: random numbers
+
+/*
+int main(){
+
+    srand(time(NULL));
+
+    int min = 50;
+    int max = 100;
+
+    int randomNum = (rand() % (max - min + 1)) + min;
+
+    printf("%d", randomNum);
+
+    return 0;
+}
+
+*/
+
+// episode 30: arrays
+
+int main(){
+
+    int numbers[] = {10, 20, 30, 40, 50};
+    printf("%d", numbers[0]);
+
+    char grades[] = {'A', 'B', 'C', 'D'};
+    printf("%c", grades[0]);
     return 0;
 }
