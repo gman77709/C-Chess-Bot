@@ -556,12 +556,475 @@ int main(){
 
 // episode 30: arrays
 
+/*
 int main(){
 
-    int numbers[] = {10, 20, 30, 40, 50};
-    printf("%d", numbers[0]);
+    int numbers[] = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+    char grades[] = {'A', 'B', 'C', 'D', 'F'};
+    char name[] = "Grayson";
 
-    char grades[] = {'A', 'B', 'C', 'D'};
-    printf("%c", grades[0]);
+    int size = sizeof(numbers) / sizeof(numbers[0]); // this gives you the amount of bytes in the array divided by the amount of bytes in each element giving you the amount of elements.
+
+    for(int i = 0; i < size; i++){
+        printf("%d ", numbers[i]);
+    }
+
     return 0;
 }
+*/
+
+// episode 31: initialize an array with a user input
+
+/*
+int main(){
+
+    int scores[5] = {0};
+
+    for(int i = 0; i < 5; i++){
+        printf("Enter a score: ");
+        scanf("%d", &scores[i]);   
+    }
+
+
+    for(int i = 0; i < 5; i++){
+        printf("%d ", scores[i]);
+    }
+
+    return 0;
+}
+*/
+
+// episode 32: 2d array (an array where each element is an array)
+
+/*
+int main(){
+
+    int numbers[][3] = {{1, 2, 3}, 
+                        {4, 5, 6}, 
+                        {7, 8, 9}};
+
+    for(int i = 0; i < 3; i++){ // rows
+        for(int j = 0; j < 3; j++){ // columns
+            printf("%d ", numbers[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+*/
+
+// episode 33: array of strings
+
+/*
+int main() {
+
+    // array of strings = Typically a 2D character array, 
+    //                                where each row is a character 
+    //                                array representing a string
+    
+    char fruits[][10] = {"Apple", "Banana", "Coconut"};
+
+    int size = sizeof(fruits) / sizeof(fruits[0]);
+
+    fruits[0][0] = 'e';
+    fruits[0][4] = 'A';
+
+    fruits[1][0] = 'b';
+    fruits[1][5] = 'A';
+
+    fruits[2][0] = 'c';
+    fruits[2][6] = 'T';
+
+    for(int i = 0; i < size; i++){
+        printf("%s\n", fruits[i]);
+    }
+
+    // EXERCISE
+    
+    char names[4][25] = {0};
+
+    int rows = sizeof(names) / sizeof(names[0]);
+
+    for(int i = 0; i < rows; i++){
+        printf("Enter a name: ");
+        fgets(names[i], sizeof(names[i]), stdin);
+        names[i][strlen(names[i]) - 1] = '\0';
+    }
+
+    for(int i = 0; i < rows; i++){
+        printf("%s\n", names[i]);
+    }
+
+    return 0;
+}
+*/
+
+// episode 35: ternary operator (it is the "?", format is (condition) ? value_if_true : value_if_false)
+
+/*
+int main(){
+
+    int x = 5;
+    int y = 6;
+    int max = (x > y) ? x : y;
+
+    printf("%d", max);
+
+    return 0;
+}
+*/
+
+// episode 36: typedef
+/*
+typedef int Number;
+typedef char String[50];
+
+int main(){
+
+    String name = "Grayson Mathis";
+
+    printf("%s", name);
+
+    return 0;
+}
+*/
+
+//episode 37: enums (user defined data type that consists of named interger constants)
+
+/*
+typedef enum{
+    SUNDAY = 1, MONDAY = 2, TUESDAY = 3, WEDNESDAY = 4, THURSDAY = 5, FRIDAY = 6, SATURDAY = 7
+}Day;
+
+int main(){
+
+    Day today = SATURDAY;
+
+    if(today == SUNDAY || today == SATURDAY){
+        printf("It is the weekend!");
+    }
+    else{
+        printf("It is a weekday :(");
+    }
+
+    return 0;
+}
+*/
+/*
+typedef enum{
+    SUCCESS, FAILURE, PENDING
+}Status;
+
+void connectStatus(Status status);
+
+int main() {
+
+    Status status = PENDING;
+
+    connectStatus(status);
+
+    return 0;
+}
+
+void connectStatus(Status status){
+   
+    switch(status){
+        case SUCCESS:
+            printf("Connection was successful\n");
+            break;
+        case FAILURE:
+            printf("Could not connect\n");
+            break;
+        case PENDING:
+            printf("Connecting...\n");
+            break;
+    }
+}
+*/
+
+// episode 38: structs
+
+/*
+typedef struct{
+    char name[50];
+    int age;
+    float gpa;
+    bool isFullTime;
+}Student;
+
+void printStudent(Student student);
+
+int main() {
+
+    Student student1 = {"Spongebob", 30, 2.5, true};
+    Student student2 = {"Patrick", 36, 1.0, false};
+    Student student3 = {"Squidward", 48, 3.2, false};
+    Student student4 = {0};
+
+    strcpy(student4.name, "Sandy");
+    student4.age = 27;
+    student4.gpa = 4.0;
+    student4.isFullTime = true;
+
+    printStudent(student1);
+    printStudent(student2);
+    printStudent(student3);
+    printStudent(student4);
+
+    return 0;
+}
+
+void printStudent(Student student){
+    printf("Name: %s\n", student.name);
+    printf("Age: %d\n", student.age);
+    printf("GPA: %.2f\n", student.gpa);
+    printf("Full-time: %s\n", (student.isFullTime) ? "Yes" : "No");
+    printf("\n");
+}
+
+*/
+
+// episode 39: arrays of structs
+
+/*
+typedef struct{
+    char model[25];
+    int year;
+    int price;
+}Car;
+
+int main(){
+
+    Car cars[] = {{"Camry", 2026, 30000}, {"Tacoma", 2024, 50000}, {"Ram", 2000, 10000}};
+
+    int size = sizeof(cars) / sizeof(cars[0]);
+
+    for(int i = 0; i < size; i++){
+            printf("%s %d $%d\n", cars[i].model, cars[i].year, cars[i].price);
+        
+    }
+
+    return 0;
+}
+*/
+
+// episode 40: pointers (variable that stores the memory adress of another variable)
+
+/*
+void birthday(int* age);
+
+int main(){
+
+    int age = 25;
+    int *pAge = &age;
+
+    //printf("%p\n", &age);  these both have the same address
+    //printf("%p", pAge);
+
+
+    //printf("%p", &age); // %p prints the pointer adress. the & returns the adress of that variable
+
+    birthday(pAge);
+
+    printf("You are %d years old.", age);
+
+    return 0;
+}
+
+void birthday(int* age){
+    // age ++; doesnt work because in C when you pass a value into another function to change it you actually just change a copy. you have to change the reference
+    (*age)++; // you have to use the dereference *. this retuns the value of 25 then increments by one
+}
+
+
+
+Bro Codes notes:
+
+void birthday(int* age);
+
+int main() {
+
+    // pointer = A variable that stores the memory address of another variable.
+    //                 Benefit: They help avoid wasting memory by allowing you to pass 
+    //                 the address of a large data structure instead of copying the entire data.
+
+    int age = 25;
+    int *pAge = &age;
+
+    birthday(pAge);
+
+    printf("You are %d years old", age);
+
+    return 0;
+}
+void birthday(int* age){
+    // pass by reference
+    (*age)++;
+}
+*/
+
+// episode 41: writing a file
+/*
+int main(){
+
+    FILE *pFile = fopen("output.txt", "w");
+
+    char text[] = "jfksdl;afjklas;\nfdsajklfjdask";
+
+    if(pFile == NULL){
+        printf("Error opening file.\n");
+        return 1;
+    }
+
+    fprintf(pFile, "%s", text);
+
+    printf("File was written successfully.");
+
+    fclose(pFile);
+
+    return 0;
+}
+*/
+
+// episode 42: reading a file
+/*
+int main(){
+
+    FILE *pFile = fopen("input.txt", "r");
+
+    char buffer[1024] = {0};// temporarily waits so its more efficeint. also 1024 bytes is a good general purpose buffer size
+
+
+    if(pFile == NULL){
+        printf("Could not open file.\n");
+        return 1;
+    }
+
+    while(fgets(buffer, sizeof(buffer), pFile) != NULL){
+        printf("%s", buffer);
+    }
+
+    fclose(pFile);
+
+    return 0;
+}
+*/
+
+// episode 43: malloc (A function in C that dynamically allocates a specified number of bytes in memory)
+
+/*
+int main(){
+
+    int number = 0;
+    printf("Enter the number of grades: ");
+    scanf("%d", &number);
+
+    char *grades = malloc(number * sizeof(char));
+
+    if(grades == NULL){ // prevents segment faults
+        printf("Memory allocation failed.");
+        return 1;
+    }
+
+    for(int i = 0; i < number; i++){
+        printf("Enter grade #%d.", i + 1);
+        scanf(" %c", &grades[i]);
+    }
+
+    for(int i = 0; i < number; i++){
+        printf("%c ", grades[i]);
+    }
+
+    free(grades); // returning rented space back to the OS
+    grades = NULL; // also have to return our key (pointer) back to the OS
+
+    return 0;
+}
+
+*/
+
+// episode 44: calloc (alloc() = Contiguous Allocation. Allocates memory dynamically and sets all allocated bytes to 0. malloc() is faster, but calloc() leads to less bugs  calloc(#, size))
+
+/*
+int main(){ // this is dynamic allocation where we request and then give back
+
+    int number = 0;
+    printf("Enter the number of players: ");
+    scanf("%d", &number);
+
+    int *scores = calloc(number, sizeof(int));
+    
+    if(scores == NULL){
+        printf("Memory allocation failed.");
+        return 1;
+    }
+
+    for(int i = 0; i < number; i++){
+        printf("Enter score #%d: ", i + 1);
+        scanf("%d", &scores[i]);
+    }
+
+    for(int i = 0; i < number; i++){
+        printf("%d ", scores[i]);
+    }
+
+    free(scores);
+    scores = NULL;
+
+    return 0;
+}
+*/
+
+// episode 45: realloc (realloc() = Reallocation. Resize previously allocated memory realloc(ptr, bytes))
+
+/*
+int main(){
+
+    int number = 0;
+    printf("Enter the number of prices: ");
+    scanf("%d", &number);
+
+    float *prices = malloc(number * sizeof(float));
+
+    if(prices == NULL){
+        printf("Memmory allocation failed.\n");
+        return 1;
+    }
+
+    for(int i = 0; i < number; i++){
+        printf("Enter price #%d: ", i + 1);
+        scanf("%f", &prices[i]);
+    }
+
+    int newNumber = 0;
+    printf("Enter a new number of prices: ");
+    scanf("%d", &newNumber);
+
+    float *temp = realloc(prices, newNumber * sizeof(float));
+
+    if(temp == NULL){
+        printf("Could not reallocate memory.\n");
+
+    }
+    else{
+        prices = temp; // the pointer prices now points at new memory and not the old memory
+        temp = NULL;
+        for(int i = number; i < newNumber; i++){ // continuing where you left off
+            printf("Enter price #%d: ", i + 1);
+            scanf("%f", &prices[i]);
+        }
+        for(int i = 0; i < newNumber; i++){
+            printf("$%.2f ", prices[i]);
+        }
+    }
+
+
+
+    free(prices);
+    prices = NULL;
+
+    
+    return 0;
+}
+*/
