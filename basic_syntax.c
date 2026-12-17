@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdbool.h> // needed to use booleans
 #include <string.h> // provides lots of helpful function for strings
-#include <windows.h>
+//#include <windows.h>
 #include <stdlib.h>
 #include <time.h>
 // episode 1: basics
