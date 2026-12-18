@@ -59,6 +59,112 @@ void init_pos(bboard *b){
     b->blackKing   = 0x1000000000000000ULL;
 }
 
+void user_input(){
+    
+    char moves[5] = "";
+    
+    printf("Enter piece square to move from and to eg.(e2e4): ");
+    fgets(moves, sizeof(moves), stdin); 
+
+    int from_row = moves[1] - '0' - 1;
+    int to_row = moves[3] - '0' - 1;
+
+    // this gets the letter, uses a switch, and then assigns the numerical value to the row variables
+    char temp_from_file = moves[0];
+    int from_file = 0;
+    char temp_to_file = moves[2];
+    int to_file = 0; 
+
+    switch(temp_from_file){
+        case 'A':
+        case 'a':
+            from_file = 0; 
+            break;
+
+        case 'B':
+        case 'b':
+            from_file = 1;
+            break;
+            
+        case 'C':
+        case 'c':
+            from_file = 2; 
+            break;
+
+        case 'D':
+        case 'd':
+            from_file = 3;
+            break;
+            
+        case 'E':
+        case 'e':
+            from_file = 4; 
+            break;
+
+        case 'F':
+        case 'f':
+            from_file = 5;
+            break;
+        
+        case 'G':
+        case 'g':
+            from_file = 6; 
+            break;
+
+        case 'H':
+        case 'h':
+            from_file = 7;
+            break;
+        }
+
+    switch(temp_to_file){
+        case 'A':
+        case 'a':
+            to_file = 0; 
+            break;
+
+        case 'B':
+        case 'b':
+            to_file = 1;
+            break;
+            
+        case 'C':
+        case 'c':
+            to_file = 2;
+            break;
+            
+        case 'D':
+        case 'd':
+            to_file = 3;
+            break;
+            
+        case 'E':
+        case 'e':
+            to_file = 4; 
+            break;
+
+        case 'F':
+        case 'f':
+            to_file = 5;
+            break;
+        
+        case 'G':
+        case 'g':
+            to_file = 6; 
+            break;
+
+        case 'H':
+        case 'h':
+            to_file = 7;
+            break;
+        }
+    
+    //printf("from_file = %d and to_file = %d\n", from_file, to_file);  these test the logic
+    
+    //printf("from_row = %d and to_row = %d", from_row, to_row);
+    
+}
+
 uint64_t get_total(bboard *b){
 
 
@@ -67,6 +173,7 @@ uint64_t get_total(bboard *b){
     uint64_t totalBoard = whiteOccupied | blackOccupied;
     return totalBoard;
 }
+
 
 void print_board(bboard *b){
 
@@ -132,9 +239,11 @@ int main(){
 
     uint64_t totalBoard = get_total(&game);
 
-    printf("Hex: 0x%016" PRIx64 "\n", totalBoard); // should print 0xffff00000000ffff
+    user_input();
+    
+    //printf("Hex: 0x%016" PRIx64 "\n", totalBoard); // should print 0xffff00000000ffff
 
-    print_board(&game);
+    //print_board(&game);
 
     return 0;
 }

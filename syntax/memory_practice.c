@@ -12,8 +12,9 @@ int main(){
     printf("How many game scores do you want to enter?: ");
     scanf("%d", &scores);
 
-    int *values = malloc(scores * sizeof(int));
 
+    int *values = malloc(scores * sizeof(int));
+    
     if(values == NULL){
         printf("Could not allocate memory.");
         return 1;
