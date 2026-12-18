@@ -93,7 +93,7 @@ int main(){
 
     init_pos(&game);
 
-    int total = (uintptr_t)get_total;
+    int total = (uintptr_t)get_total(&game);
 
     print_board(total);
 
