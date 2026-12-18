@@ -3,6 +3,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include <inttypes.h>
 
 typedef struct{
     uint64_t whitePawn;
@@ -43,30 +44,31 @@ void clear_board(bboard *b){ // this sets all the boards back to 0
 
 void init_pos(bboard *b){
 
-    b->whitePawn = 0x000000000000FF00ULL;
-    b->whiteKnight = 0x0000000000000081ULL;
-    b->whiteBishop = 0x0000000000000042ULL;
-    b->whiteRook = 0x0000000000000024ULL;
-    b->whiteQueen = 0x0000000000000008ULL;
-    b->whiteKing = 0x0000000000000010ULL;
+    b->whitePawn   = 0x000000000000FF00ULL;
+    b->whiteRook   = 0x0000000000000081ULL;
+    b->whiteKnight = 0x0000000000000042ULL;
+    b->whiteBishop = 0x0000000000000024ULL;
+    b->whiteQueen  = 0x0000000000000008ULL;
+    b->whiteKing   = 0x0000000000000010ULL;
 
-    b->blackPawn = 0x00FF000000000000ULL;
-    b->blackKnight = 0x8100000000000000ULL;
-    b->blackBishop = 0x4200000000000000ULL;
-    b->blackRook = 0x2400000000000000ULL;
-    b->blackQueen = 0x0800000000000000ULL;
-    b->blackKing = 0x1000000000000000ULL;
+    b->blackPawn   = 0x00FF000000000000ULL;
+    b->blackRook   = 0x8100000000000000ULL;
+    b->blackKnight = 0x4200000000000000ULL;
+    b->blackBishop = 0x2400000000000000ULL;
+    b->blackQueen  = 0x0800000000000000ULL;
+    b->blackKing   = 0x1000000000000000ULL;
 }
 
-int get_total(bboard *b){
+uint64_t get_total(bboard *b){
 
-    uint64_t whiteOccupied = b->whitePawn | b->whiteKnight | b->whiteBishop | b->whiteRook | b->whiteQueen | b->whiteKing;
-    uint64_t blackOccupied = b->blackPawn | b->blackKnight | b->blackBishop | b->blackRook | b->blackQueen | b->blackKing;
+
+    uint64_t whiteOccupied = b->whitePawn | b->whiteKnight | b->whiteBishop | b->whiteRook | b->whiteQueen | b->whiteKing; 
+    uint64_t blackOccupied = b->blackPawn | b->blackKnight | b->blackBishop | b->blackRook | b->blackQueen | b->blackKing; 
     uint64_t totalBoard = whiteOccupied | blackOccupied;
     return totalBoard;
 }
 
-void print_board(int totalBoard){
+void print_board(uint64_t totalBoard){
 
     int sq = 0;
 
@@ -93,9 +95,11 @@ int main(){
 
     init_pos(&game);
 
-    int total = (uintptr_t)get_total(&game);
+    uint64_t totalBoard = get_total(&game);
 
-    print_board(total);
+    printf("Hex: 0x%016" PRIx64 "\n", totalBoard);
+
+    print_board(totalBoard);
 
     return 0;
 }
