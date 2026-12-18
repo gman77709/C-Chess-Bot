@@ -2,4 +2,100 @@
 #include <stdbool.h>
 #include <string.h>
 #include <stdlib.h>
+#include <stdint.h>
 
+typedef struct{
+    uint64_t whitePawn;
+    uint64_t whiteKnight;
+    uint64_t whiteBishop;
+    uint64_t whiteRook;
+    uint64_t whiteQueen;
+    uint64_t whiteKing;
+
+    uint64_t blackPawn;
+    uint64_t blackKnight;
+    uint64_t blackBishop;
+    uint64_t blackRook;
+    uint64_t blackQueen;
+    uint64_t blackKing;
+
+    uint64_t whiteOccupied;
+    uint64_t blackOccupied;
+    uint64_t totalBoard;
+
+}bboard;
+
+void clear_board(bboard *b){ // this sets all the boards back to 0
+    b->whitePawn = 0ULL;
+    b->whiteKnight = 0ULL;
+    b->whiteBishop = 0ULL;
+    b->whiteRook = 0ULL;
+    b->whiteQueen = 0ULL;
+    b->whiteKing = 0ULL;
+
+    b->blackPawn = 0ULL;
+    b->blackKnight = 0ULL;
+    b->blackBishop = 0ULL;
+    b->blackRook = 0ULL;
+    b->blackQueen = 0ULL;
+    b->blackKing = 0ULL;
+}
+
+void init_pos(bboard *b){
+
+    b->whitePawn = 0x000000000000FF00ULL;
+    b->whiteKnight = 0x0000000000000081ULL;
+    b->whiteBishop = 0x0000000000000042ULL;
+    b->whiteRook = 0x0000000000000024ULL;
+    b->whiteQueen = 0x0000000000000008ULL;
+    b->whiteKing = 0x0000000000000010ULL;
+
+    b->blackPawn = 0x00FF000000000000ULL;
+    b->blackKnight = 0x8100000000000000ULL;
+    b->blackBishop = 0x4200000000000000ULL;
+    b->blackRook = 0x2400000000000000ULL;
+    b->blackQueen = 0x0800000000000000ULL;
+    b->blackKing = 0x1000000000000000ULL;
+}
+
+int get_total(bboard *b){
+
+    uint64_t whiteOccupied = b->whitePawn | b->whiteKnight | b->whiteBishop | b->whiteRook | b->whiteQueen | b->whiteKing;
+    uint64_t blackOccupied = b->blackPawn | b->blackKnight | b->blackBishop | b->blackRook | b->blackQueen | b->blackKing;
+    uint64_t totalBoard = whiteOccupied | blackOccupied;
+    return totalBoard;
+}
+
+void print_board(int totalBoard){
+
+    int sq = 0;
+
+    for(int rank = 7; rank >= 0; rank--){
+        for(int file = 0; file < 8; file++){
+            sq = rank * 8 + file;
+            if (totalBoard & (1ULL << sq)){
+                printf("P ");
+            }
+            else{
+                printf("- ");
+            }
+        }
+        printf("\n");
+    }
+
+}
+
+int main(){
+
+    bboard game = {0};
+
+    clear_board(&game);
+
+    init_pos(&game);
+
+    int total = (uintptr_t)get_total;
+
+    print_board(total);
+
+    return 0;
+}

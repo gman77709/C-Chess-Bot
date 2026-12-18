@@ -1,0 +1,53 @@
+
+
+
+AI copied notes on bitboards:
+
+
+================================================================================
+BITBOARD NOTES - C CHESS ENGINE REFERENCE
+================================================================================
+
+1. MENTAL MODEL & BOARD LAYOUT
+- Bitboard: A uint64_t (64-bit unsigned integer) where each bit represents one
+  square on the 8x8 chessboard (0 = off/empty for that piece, 1 = on/present).
+- Separate boards: Keep separate uint64_t bitboards for each piece type and
+  color (whitePawns, whiteKnights, ..., blackKings) so pieces do not collide.
+- Square mapping (0..63):
+    sq = rank * 8 + file
+    rank = 0..7 (chess ranks 1..8, bottom to top)
+    file = 0..7 (chess files a..h, left to right)
+    Bit 0 = a1, climbs 0..7 across rank 1 (a1..h1), then 8..15 on rank 2
+    (a2..h2), up to bit 63 = h8.
+- Why ULL: Always use 0ULL and 1ULL so constants and shifts are 64-bit unsigned
+  and avoid 32-bit signed shift issues on squares 31..63.
+
+2. SINGLE-BIT MASK & CORE OPERATIONS
+- Mask: uint64_t mask = 1ULL << sq;
+  Puts a single '1' at square sq and '0's everywhere else.
+- Test bit (is sq set?):
+    if (bb & (1ULL << sq)) { /* non-zero = 1, zero = 0 */ }
+- Set bit (turn sq ON):
+    bb |= (1ULL << sq);
+    Bitwise OR turns on sq while leaving all other bits unchanged.
+- Clear bit (turn sq OFF):
+    bb &= ~(1ULL << sq);
+    ~mask puts '0' at sq and '1's elsewhere. Bitwise AND with '1' keeps old
+    bits; AND with '0' forces sq to 0.
+- Toggle bit (flip sq):
+    bb ^= (1ULL << sq);
+    Bitwise XOR flips bit sq (0 <-> 1) and leaves other bits unchanged.
+
+3. FULL BOARD & MOVING PIECES
+- Occupancy / empty squares:
+    uint64_t allPieces = whiteOccupied | blackOccupied;
+    uint64_t emptySquares = ~allPieces;
+- Moving one piece from fromSq to toSq:
+    1) bb &= ~(1ULL << fromSq);   // clear old square
+    2) bb |= (1ULL << toSq);      // set new square
+    (If capturing on toSq, also clear toSq on the captured enemy piece board:
+     enemyBb &= ~(1ULL << toSq);)
+- Whole-board shifts vs. single moves:
+    Shifting a multi-bit board (like whitePawns << 8) finds candidate targets
+    across multiple pieces at once. Never shift the whole board alone to execute
+    one piece's move.
