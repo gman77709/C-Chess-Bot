@@ -68,15 +68,49 @@ uint64_t get_total(bboard *b){
     return totalBoard;
 }
 
-void print_board(uint64_t totalBoard){
+void print_board(bboard *b){
 
     int sq = 0;
 
     for(int rank = 7; rank >= 0; rank--){
         for(int file = 0; file < 8; file++){
             sq = rank * 8 + file;
-            if (totalBoard & (1ULL << sq)){
+            if (b->whitePawn & (1ULL << sq)){ //these just loop to see if sq == 1. if so it prints the correct piece
                 printf("P ");
+            }
+            else if (b->whiteKnight & (1ULL << sq)){
+                printf("N ");
+            }
+            else if (b->whiteBishop & (1ULL << sq)){
+                printf("B ");
+            }
+            else if (b->whiteRook & (1ULL << sq)){
+                printf("R ");
+            }
+            else if (b->whiteQueen & (1ULL << sq)){
+                printf("Q ");
+            }
+            else if (b->whiteKing & (1ULL << sq)){
+                printf("K ");
+            }
+
+            else if (b->blackPawn & (1ULL << sq)){
+                printf("p ");
+            }
+            else if (b->blackKnight & (1ULL << sq)){
+                printf("n ");
+            }
+            else if (b->blackBishop & (1ULL << sq)){
+                printf("b ");
+            }
+            else if (b->blackRook & (1ULL << sq)){
+                printf("r ");
+            }
+            else if (b->blackQueen & (1ULL << sq)){
+                printf("q ");
+            }
+            else if (b->blackKing & (1ULL << sq)){
+                printf("k ");
             }
             else{
                 printf("- ");
@@ -84,6 +118,7 @@ void print_board(uint64_t totalBoard){
         }
         printf("\n");
     }
+    
 
 }
 
@@ -97,9 +132,9 @@ int main(){
 
     uint64_t totalBoard = get_total(&game);
 
-    printf("Hex: 0x%016" PRIx64 "\n", totalBoard);
+    printf("Hex: 0x%016" PRIx64 "\n", totalBoard); // should print 0xffff00000000ffff
 
-    print_board(totalBoard);
+    print_board(&game);
 
     return 0;
 }
