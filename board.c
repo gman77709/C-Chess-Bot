@@ -59,111 +59,89 @@ void init_pos(bboard *b){
     b->blackKing   = 0x1000000000000000ULL;
 }
 
-void user_input(){
+void user_input(bboard *b){
     
-    char moves[5] = "";
-    
-    printf("Enter piece square to move from and to eg.(e2e4): ");
-    fgets(moves, sizeof(moves), stdin); 
+    const char *moves = "e2e4 e7e5 d2d4 d7d5 g1f3";
+    const char *pMoves = moves;
 
-    int from_row = moves[1] - '0' - 1;
-    int to_row = moves[3] - '0' - 1;
+    while(*pMoves != '\0'){
 
-    // this gets the letter, uses a switch, and then assigns the numerical value to the row variables
-    char temp_from_file = moves[0];
-    int from_file = 0;
-    char temp_to_file = moves[2];
-    int to_file = 0; 
+        while(*pMoves == ' '){
+            pMoves ++;
+        }
 
-    switch(temp_from_file){
-        case 'A':
-        case 'a':
-            from_file = 0; 
-            break;
-
-        case 'B':
-        case 'b':
-            from_file = 1;
-            break;
-            
-        case 'C':
-        case 'c':
-            from_file = 2; 
-            break;
-
-        case 'D':
-        case 'd':
-            from_file = 3;
-            break;
-            
-        case 'E':
-        case 'e':
-            from_file = 4; 
-            break;
-
-        case 'F':
-        case 'f':
-            from_file = 5;
-            break;
-        
-        case 'G':
-        case 'g':
-            from_file = 6; 
-            break;
-
-        case 'H':
-        case 'h':
-            from_file = 7;
+        if(*pMoves == '\0'){
             break;
         }
 
-    switch(temp_to_file){
-        case 'A':
-        case 'a':
-            to_file = 0; 
-            break;
+        int from = (pMoves[1] - '1') * 8 + pMoves[0] - 'a'; // this is the sq formula. it uses ascii values to find the rank and file. eg. 'e' - 'a' = rank 4
+        int to = (pMoves[3] - '1') * 8 + pMoves[2] - 'a';
 
-        case 'B':
-        case 'b':
-            to_file = 1;
-            break;
-            
-        case 'C':
-        case 'c':
-            to_file = 2;
-            break;
-            
-        case 'D':
-        case 'd':
-            to_file = 3;
-            break;
-            
-        case 'E':
-        case 'e':
-            to_file = 4; 
-            break;
 
-        case 'F':
-        case 'f':
-            to_file = 5;
-            break;
-        
-        case 'G':
-        case 'g':
-            to_file = 6; 
-            break;
-
-        case 'H':
-        case 'h':
-            to_file = 7;
-            break;
+        if (b->whitePawn & (1ULL << from)){ 
+            b->whitePawn &= ~(1ULL << from);
+            b->whitePawn |= (1ULL << to);
         }
+        else if (b->whiteKnight & (1ULL << from)){
+            b->whiteKnight &= ~(1ULL << from);
+            b->whiteKnight|= (1ULL << to);
+        }
+        else if (b->whiteBishop & (1ULL << from)){
+            b->whiteBishop &= ~(1ULL << from);
+            b->whiteBishop |= (1ULL << to);
+        }
+        else if (b->whiteRook & (1ULL << from)){
+            b->whiteRook &= ~(1ULL << from);
+            b->whiteRook |= (1ULL << to);
+        }
+        else if (b->whiteQueen & (1ULL << from)){
+            b->whiteQueen &= ~(1ULL << from);
+            b->whiteQueen |= (1ULL << to);
+        }
+         else if (b->whiteKing & (1ULL << from)){
+            b->whiteKing &= ~(1ULL << from);
+            b->whiteKing |= (1ULL << to);
+        }
+
+        else if (b->blackPawn & (1ULL << from)){
+            b->blackPawn &= ~(1ULL << from);
+            b->blackPawn |= (1ULL << to);
+        }
+        else if (b->blackKnight & (1ULL << from)){
+            b->blackKnight &= ~(1ULL << from);
+            b->blackKnight |= (1ULL << to);
+        }
+        else if (b->blackBishop & (1ULL << from)){
+            b->blackBishop &= ~(1ULL << from);
+            b->blackBishop |= (1ULL << to);
+        }
+        else if (b->blackRook & (1ULL << from)){
+            b->blackRook &= ~(1ULL << from);
+            b->blackRook |=(1ULL << to);
+        }
+        else if (b->blackQueen & (1ULL << from)){
+            b->blackQueen &= ~(1ULL << from);
+            b->blackQueen |= (1ULL << to);
+        }
+        else if (b->blackKing & (1ULL << from)){
+            b->blackKing &= ~(1ULL << from);
+            b->blackKing |= (1ULL << to);
+        }
+
+       //printf("Move: %.4s -> from square %d, to square %d\n", pMoves, from, to); 
+
+       pMoves += 4;
+        
+        if(*pMoves != '\0' && *pMoves != ' '){
+            pMoves++;
+        }
+   
+    }
+
+}    
     
-    //printf("from_file = %d and to_file = %d\n", from_file, to_file);  these test the logic
     
-    //printf("from_row = %d and to_row = %d", from_row, to_row);
-    
-}
+
 
 uint64_t get_total(bboard *b){
 
@@ -239,11 +217,11 @@ int main(){
 
     uint64_t totalBoard = get_total(&game);
 
-    user_input();
+    user_input(&game);
     
-    //printf("Hex: 0x%016" PRIx64 "\n", totalBoard); // should print 0xffff00000000ffff
+    printf("Hex: 0x%016" PRIx64 "\n", totalBoard); // should print 0xffff00000000ffff
 
-    //print_board(&game);
+    print_board(&game);
 
     return 0;
 }
