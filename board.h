@@ -28,9 +28,16 @@ typedef struct{
 
 }bboard;
 
+typedef struct{
+    int from;
+    int to;
+    int promotion;
+    int flags;
+} Move;
+
 void clear_board(bboard *b);
 void init_pos(bboard *b);
-void user_input(bboard *b);
+Move parse_moves(const char **pMoves);
 uint64_t get_total(bboard *b);
 void print_board(bboard *b);
 

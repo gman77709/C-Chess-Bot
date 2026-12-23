@@ -42,87 +42,84 @@ void init_pos(bboard *b){
 }
 
 
-void user_input(bboard *b){
+Move parse_moves(const char **pMoves){
     
-    const char *moves = "e2e4 e7e5 d2d4 d7d5 g1f3";
-    const char *pMoves = moves;
-
-    while(*pMoves != '\0'){
-
-        while(*pMoves == ' '){
-            pMoves ++;
-        }
-
-        if(*pMoves == '\0'){
-            break;
-        }
-
-        int from = (pMoves[1] - '1') * 8 + pMoves[0] - 'a'; // this is the sq formula. it uses ascii values to find the rank and file. eg. 'e' - 'a' = rank 4
-        int to = (pMoves[3] - '1') * 8 + pMoves[2] - 'a';
-
-
-        if (b->whitePawn & (1ULL << from)){ 
-            b->whitePawn &= ~(1ULL << from);
-            b->whitePawn |= (1ULL << to);
-        }
-        else if (b->whiteKnight & (1ULL << from)){
-            b->whiteKnight &= ~(1ULL << from);
-            b->whiteKnight|= (1ULL << to);
-        }
-        else if (b->whiteBishop & (1ULL << from)){
-            b->whiteBishop &= ~(1ULL << from);
-            b->whiteBishop |= (1ULL << to);
-        }
-        else if (b->whiteRook & (1ULL << from)){
-            b->whiteRook &= ~(1ULL << from);
-            b->whiteRook |= (1ULL << to);
-        }
-        else if (b->whiteQueen & (1ULL << from)){
-            b->whiteQueen &= ~(1ULL << from);
-            b->whiteQueen |= (1ULL << to);
-        }
-         else if (b->whiteKing & (1ULL << from)){
-            b->whiteKing &= ~(1ULL << from);
-            b->whiteKing |= (1ULL << to);
-        }
-
-        else if (b->blackPawn & (1ULL << from)){
-            b->blackPawn &= ~(1ULL << from);
-            b->blackPawn |= (1ULL << to);
-        }
-        else if (b->blackKnight & (1ULL << from)){
-            b->blackKnight &= ~(1ULL << from);
-            b->blackKnight |= (1ULL << to);
-        }
-        else if (b->blackBishop & (1ULL << from)){
-            b->blackBishop &= ~(1ULL << from);
-            b->blackBishop |= (1ULL << to);
-        }
-        else if (b->blackRook & (1ULL << from)){
-            b->blackRook &= ~(1ULL << from);
-            b->blackRook |=(1ULL << to);
-        }
-        else if (b->blackQueen & (1ULL << from)){
-            b->blackQueen &= ~(1ULL << from);
-            b->blackQueen |= (1ULL << to);
-        }
-        else if (b->blackKing & (1ULL << from)){
-            b->blackKing &= ~(1ULL << from);
-            b->blackKing |= (1ULL << to);
-        }
-
-       //printf("Move: %.4s -> from square %d, to square %d\n", pMoves, from, to); 
-
-       pMoves += 4;
-        
-        if(*pMoves != '\0' && *pMoves != ' '){
-            pMoves++;
-        }
-   
+    Move m = {0};
+  
+    while(**pMoves == ' '){
+        (*pMoves) ++;
     }
 
+    if(**pMoves == '\0'){
+        return m;
+    }
+
+    m.from = ((*pMoves)[1] - '1') * 8 + (*pMoves)[0] - 'a'; // this is the sq formula. it uses ascii values to find the rank and file. eg. 'e' - 'a' = rank 4
+    m.to = ((*pMoves)[3] - '1') * 8 + (*pMoves)[2] - 'a';
+
+    (*pMoves) += 4;
+    
+    if(**pMoves != '\0' && **pMoves != ' '){
+        (*pMoves)++;
+    }
+
+    return m;
+
 }    
-     
+
+void update_bboard(bboard *b, Move m){
+
+    if (b->whitePawn & (1ULL << m.from)){ 
+        b->whitePawn &= ~(1ULL << m.from);
+        b->whitePawn |= (1ULL << m.to);
+    }
+    else if (b->whiteKnight & (1ULL << m.from)){
+        b->whiteKnight &= ~(1ULL << m.from);
+        b->whiteKnight|= (1ULL << m.to);
+    }
+    else if (b->whiteBishop & (1ULL << m.from)){
+        b->whiteBishop &= ~(1ULL << m.from);
+        b->whiteBishop |= (1ULL << m.to);
+    }
+    else if (b->whiteRook & (1ULL << m.from)){
+        b->whiteRook &= ~(1ULL << m.from);
+        b->whiteRook |= (1ULL << m.to);
+    }
+    else if (b->whiteQueen & (1ULL << m.from)){
+        b->whiteQueen &= ~(1ULL << m.from);
+        b->whiteQueen |= (1ULL << m.to);
+    }
+    else if (b->whiteKing & (1ULL << m.from)){
+        b->whiteKing &= ~(1ULL << m.from);
+        b->whiteKing |= (1ULL << m.to);
+    }
+
+    else if (b->blackPawn & (1ULL << m.from)){
+        b->blackPawn &= ~(1ULL << m.from);
+        b->blackPawn |= (1ULL << m.to);
+    }
+    else if (b->blackKnight & (1ULL << m.from)){
+        b->blackKnight &= ~(1ULL << m.from);
+        b->blackKnight |= (1ULL << m.to);
+    }
+    else if (b->blackBishop & (1ULL << m.from)){
+        b->blackBishop &= ~(1ULL << m.from);
+        b->blackBishop |= (1ULL << m.to);
+    }
+    else if (b->blackRook & (1ULL << m.from)){
+        b->blackRook &= ~(1ULL << m.from);
+        b->blackRook |=(1ULL << m.to);
+    }
+    else if (b->blackQueen & (1ULL << m.from)){
+        b->blackQueen &= ~(1ULL << m.from);
+        b->blackQueen |= (1ULL << m.to);
+    }
+    else if (b->blackKing & (1ULL << m.from)){
+        b->blackKing &= ~(1ULL << m.from);
+        b->blackKing |= (1ULL << m.to);
+    }
+
+}
 
 
 uint64_t get_total(bboard *b){
@@ -199,8 +196,7 @@ int main(){
 
     uint64_t totalBoard = get_total(&game);
 
-    user_input(&game);
-    
+    user_input(&game);    
     printf("Hex: 0x%016" PRIx64 "\n", totalBoard); // should print 0xffff00000000ffff
 
     print_board(&game);

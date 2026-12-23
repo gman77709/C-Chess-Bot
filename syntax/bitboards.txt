@@ -43,8 +43,8 @@ BITBOARD NOTES - C CHESS ENGINE REFERENCE
     uint64_t allPieces = whiteOccupied | blackOccupied;
     uint64_t emptySquares = ~allPieces;
 - Moving one piece from fromSq to toSq:
-    1) bb &= ~(1ULL << fromSq);   // clear old square
-    2) bb |= (1ULL << toSq);      // set new square
+    1: bb &= ~(1ULL << fromSq);   // clear old square
+    2: bb |= (1ULL << toSq);      // set new square
     (If capturing on toSq, also clear toSq on the captured enemy piece board:
      enemyBb &= ~(1ULL << toSq);)
 - Whole-board shifts vs. single moves:
