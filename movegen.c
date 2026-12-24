@@ -49,10 +49,13 @@ void init_attack_tables(void){
     }
 }
 
-void gen_knight_moves(bboard *b, MoveList *list, Move m, char turn){
+void gen_knight_moves(bboard *b, MoveList *list, Move m){
 
-    uint64_t knights = (m.player_turn == 'W') ? b->whiteKnight : b->blackKnight;
-    uint64_t friendly = (m.player_turn == 'B') ? b->whiteOccupied : b->blackOccupied;
+    char turn = m.player_turn;
+
+    uint64_t knights = (turn == 'W') ? b->whiteKnight : b->blackKnight;
+    uint64_t friendly = (turn == 'W') ? b->whiteOccupied : b->blackOccupied;
+    uint64_t enemy = (turn == 'W') ? b->blackOccupied : b->whiteOccupied;
 
     while(knights){
         int from_square = pop_lsb(&knights);
@@ -61,22 +64,25 @@ void gen_knight_moves(bboard *b, MoveList *list, Move m, char turn){
         while(attacks){
             int to_square = pop_lsb(&attacks);
 
-            Move m;
-            m.from = from_square;
-            m.to = to_square;
-            m.promotion = 0;
-            m.flags = 0;
-            m.player_turn = turn;
+            Move new_move;
+            new_move.from = from_square;
+            new_move.to = to_square;
+            new_move.promotion = 0;
+            new_move.flags = (enemy & (1ULL << to_square)) ? 1 : 0;
+            new_move.player_turn = turn;
 
-            list->moves[list->count++] = m;
+            list->moves[list->count++] = new_move;
         }
     }
 }
 
-void gen_king_moves(bboard *b, MoveList *list, Move m, char turn){
+void gen_king_moves(bboard *b, MoveList *list, Move m){
 
-    uint64_t kings = (m.player_turn == 'W') ? b->whiteKing : b->blackKing;
-    uint64_t friendly = (m.player_turn == 'B') ? b->whiteOccupied : b->blackOccupied;
+    char turn = m.player_turn;
+
+    uint64_t kings = (turn == 'W') ? b->whiteKing : b->blackKing;
+    uint64_t friendly = (turn == 'W') ? b->whiteOccupied : b->blackOccupied;
+    uint64_t enemy = (turn == 'W') ? b->blackOccupied : b->whiteOccupied;
 
     while(kings){
         int from_square = pop_lsb(kings);
@@ -85,55 +91,43 @@ void gen_king_moves(bboard *b, MoveList *list, Move m, char turn){
         while(attacks){
             int to_square = pop_lsb(&attacks);
 
-            Move m;
-            m.from = from_square;
-            m.to = to_square;
-            m.promotion = 0;
-            m.flags = 0;
-            m.player_turn = turn;
+            Move new_move;
+            new_move.from = from_square;
+            new_move.to = to_square;
+            new_move.promotion = 0;
+            new_move.flags = (enemy & (1ULL << to_square)) ? 1 : 0;
+            new_move.player_turn = turn;
 
-            list->moves[list->count++] = m;
+            list->moves[list->count++] = new_move;
         }
     }
 }
 
-void gen_pawn_moves(bboard *b, MoveList *list, Move m, char turn){
+void gen_pawn_moves(bboard *b, MoveList *list, Move m){
 
-    uint64_t pawns = (m.player_turn == 'W') ? b->whitePawn : b->blackPawn;
-    uint64_t friendly = (m.player_turn == 'B') ? b->whiteOccupied : b->blackOccupied;
+    char turn = m.player_turn;
 
+    uint64_t pawns = (turn == 'W') ? b->whitePawn : b->blackPawn;
+    uint64_t friendly = (turn == 'W') ? b->whiteOccupied : b->blackOccupied;
+    uint64_t enemy = (turn == 'W') ? b->blackOccupied : b->whiteOccupied;
+    
     while(pawns){
         int from_square = pop_lsb(pawns);
         uint64_t attacks_white = pawn_attacks[0][from_square] & ~friendly;
         uint64_t attacks_black = pawn_attacks[1][from_square] & ~friendly;
-
-        if(m.player_turn == 'W'){
+        
             while(attacks_white){
-                int to_square = pop_lsb(&attacks_white);
+            int to_square = pop_lsb(&attacks);
 
-                Move m;
-                m.from = from_square;
-                m.to = to_square;
-                m.promotion = 0;
-                m.flags = 0;
-                m.player_turn = turn;
+            Move new_move;
+            new_move.from = from_square;
+            new_move.to = to_square;
+            new_move.promotion = 0;
+            new_move.flags = (enemy & (1ULL << to_square)) ? 1 : 0;
+            new_move.player_turn = turn;
 
-                list->moves[list->count++] = m;
-            }
+            list->moves[list->count++] = new_move;
         }
-        else{
-            while(attacks_black){
-                int to_square = pop_lsb(&attacks_black);
-
-                Move m;
-                m.from = from_square;
-                m.to = to_square;
-                m.promotion = 0;
-                m.flags = 0;
-                m.player_turn = turn;
-
-                list->moves[list->count++] = m;
-            }
         }
     }
 }
