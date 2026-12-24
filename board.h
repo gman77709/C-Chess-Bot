@@ -33,7 +33,14 @@ typedef struct{
     int to;
     int promotion;
     int flags;
+    char player_turn;
 } Move;
+
+typedef struct {
+    Move moves[256];
+    int count;
+} MoveList;
+
 
 void clear_board(bboard *b);
 void init_pos(bboard *b);

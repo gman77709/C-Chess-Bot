@@ -63,6 +63,14 @@ Move parse_moves(const char **pMoves){
         (*pMoves)++;
     }
 
+
+    if(**pMoves % 2 == 0){
+        m.player_turn = 'W';
+    }
+    else{
+        m.player_turn = 'B';
+    }
+
     return m;
 
 }    
