@@ -1,22 +1,20 @@
 #include "board.h"
 
-bool legal_moves(bboard *b, Move m){
 
-    if(b->whitePawn & (1ULL << m.from)){
-        for(int i = 8; i <= 23; i++){
-            if(b->whitePawn & (1ULL << i)){
-                for(int j = 24; j <= 31; j++){
-                    if(b->whitePawn & (1ULL << j)){
-                        return true;
-                    }
-                }
-            }
-        }
-    }
+bool w_pawn_legal_moves(bboard *b, Move m){
+
+    if(b->whitePawn & (1ULL << m.from)){ //only lets pawns move to 4th rank from 2nd or 3rd. (deals with 2 square push)
+
+    }    
+    
     else if(b->whitePawn & (1ULL << 8)){
         return true;
     }
-    else if(b->whitePawn & (1ULL << 8)){
+    else if(b->whitePawn & (1ULL << 8) != 0){
         return false;
     }
+    else if(b->whitePawn & (1ULL << 7) || b->whitePawn & (1ULL << 9)){
+        return true;
+    }
+    else if()
 }
