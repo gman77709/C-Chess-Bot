@@ -41,6 +41,15 @@ typedef struct {
     int count;
 } MoveList;
 
+enum PieceType {
+    PAWN = 0,
+    KNIGHT = 1,
+    BISHOP = 2,
+    ROOK = 3,
+    QUEEN = 4,
+    KING = 5,
+    NONE = 6,
+};
 
 void clear_board(bboard *b);
 void init_pos(bboard *b);

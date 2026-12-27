@@ -75,7 +75,7 @@ Move parse_moves(const char **pMoves){
 
 }    
 
-void update_bboard(bboard *b, Move m){ // still need to implement this somewhere
+void update_bboard(bboard *b, Move m){
 
     if (b->whitePawn & (1ULL << m.from)){ 
         b->whitePawn &= ~(1ULL << m.from);

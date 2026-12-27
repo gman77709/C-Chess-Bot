@@ -15,6 +15,7 @@
 uint64_t knight_attacks[64];
 uint64_t king_attacks[64]; 
 uint64_t pawn_attacks[2][64];
+uint64_t pawn_push[2][64];
 
 static inline int pop_lsb(uint64_t *bb) {
     int sq = __builtin_ctzll(*bb);
@@ -24,7 +25,7 @@ static inline int pop_lsb(uint64_t *bb) {
 
 
 void init_attack_tables(void){
-    for(int sq = 0; sq <64; sq++){
+    for(int sq = 0; sq < 64; sq++){
         uint64_t b  = 1ULL << sq;
 
         pawn_attacks[0][sq] = ((b & NOT_A_FILE) << 7) | (b & NOT_H_FILE) << 9;
@@ -48,6 +49,77 @@ void init_attack_tables(void){
         king_attacks[sq] = king;
     }
 }
+
+void init_pawn_push(MoveList *list, int from_square, uint64_t empty, char turn){
+
+    int to_square = 0;
+
+    Move new_move;
+    new_move.from = from_square;
+    new_move.to = to_square;
+    new_move.promotion = 0;
+    new_move.flags = 0;
+    new_move.player_turn = turn;
+
+    if(turn == 'W'){
+        int single_push = from_square + 8;
+        int double_push = from_square + 16; 
+
+        if(empty & (1ULL << single_push)){
+            if((1ULL << from_square) & RANK_2 && empty & (1ULL << double_push)){
+                new_move.to = from_square + 16;
+                list->moves[list->count++] = new_move;
+            }
+        }
+        if(empty & (1ULL << single_push)){
+            new_move.to = from_square + 8;
+            list->moves[list->count++] = new_move;
+        }
+        if(RANK_7 & (1ULL << from_square)){
+            if(empty & (1ULL << single_push)){
+                new_move.to = from_square + 8;
+                for(int p = KNIGHT;  p <= QUEEN; p++){
+                    Move new_move;
+                    new_move.from = from_square;
+                    new_move.to = to_square;
+                    new_move.promotion = p;
+                    new_move.flags = 0;
+                    new_move.player_turn = turn;
+                } 
+            }
+        }
+    }
+
+    if(turn == 'B'){
+        int single_push = from_square - 8;
+        int double_push = from_square - 16; 
+
+        if(empty & (1ULL << single_push)){
+            if((1ULL << from_square) & RANK_7 && empty & (1ULL << double_push)){
+                new_move.to = from_square - 16;
+                list->moves[list->count++] = new_move;
+            }
+        }
+        if(empty & (1ULL << single_push)){
+            new_move.to = from_square - 8;
+            list->moves[list->count++] = new_move;
+        }
+        if(RANK_2 & (1ULL << from_square)){
+            if(empty & (1ULL << single_push)){
+                new_move.to = from_square - 8;
+                for(int p = KNIGHT;  p <= QUEEN; p++){
+                    Move new_move;
+                    new_move.from = from_square;
+                    new_move.to = to_square;
+                    new_move.promotion = p;
+                    new_move.flags = 0;
+                    new_move.player_turn = turn;
+                }     
+            }    
+        }
+    }
+}
+
 
 void gen_knight_moves(bboard *b, MoveList *list, Move m){
 
@@ -83,6 +155,7 @@ void gen_king_moves(bboard *b, MoveList *list, Move m){
     uint64_t kings = (turn == 'W') ? b->whiteKing : b->blackKing;
     uint64_t friendly = (turn == 'W') ? b->whiteOccupied : b->blackOccupied;
     uint64_t enemy = (turn == 'W') ? b->blackOccupied : b->whiteOccupied;
+    
 
     while(kings){
         int from_square = pop_lsb(&kings);
@@ -106,37 +179,30 @@ void gen_king_moves(bboard *b, MoveList *list, Move m){
 void gen_pawn_moves(bboard *b, MoveList *list, Move m){
 
     char turn = m.player_turn;
+    int color = (turn == 'W') ? 0 : 1;
 
     uint64_t pawns = (turn == 'W') ? b->whitePawn : b->blackPawn;
     uint64_t friendly = (turn == 'W') ? b->whiteOccupied : b->blackOccupied;
     uint64_t enemy = (turn == 'W') ? b->blackOccupied : b->whiteOccupied;
+    uint64_t empty = ~(friendly | enemy); // 1 = empty, 0 = blocked
     
-    while(pawns){
-        int from_square = pop_lsb(&pawns);
-        uint64_t attacks_white = pawn_attacks[0][from_square] & ~friendly;
-        uint64_t attacks_black = pawn_attacks[1][from_square] & ~friendly;
-        
-            while(attacks_white){
-            int to_square = pop_lsb(&attacks_white);
+    while(pawns){ 
 
+        int from_square = pop_lsb(&pawns);
+
+        uint64_t attacks = pawn_attacks[color][from_square] & enemy;
+        
+        while(attacks){
+            int to_square = pop_lsb(&attacks);
             Move new_move;
             new_move.from = from_square;
             new_move.to = to_square;
             new_move.promotion = 0;
             new_move.flags = (enemy & (1ULL << to_square)) ? 1 : 0;
             new_move.player_turn = turn;
-
-            if(new_move.to == RANK_8){
-                new_move.promotion++;
-                b->whitePawn &= ~(1ULL << new_move.to);
-                b->whiteQueen |= (1ULL << new_move.to);
-                for(int i = 0; i < 4; i++){
-
-                }
-            }
-
             list->moves[list->count++] = new_move;
         }
-        
+
+        init_pawn_push(list, from_square, empty, turn);
     }
 }
