@@ -120,7 +120,7 @@ void init_pawn_push(MoveList *list, int from_square, uint64_t empty, char turn){
     }
 }
 
-
+//test test test test test test test
 void gen_knight_moves(bboard *b, MoveList *list, Move m){
 
     char turn = m.player_turn;
